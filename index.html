@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: Language of Electricity - Lesson 2.1</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@500;700;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-base: #022c22;
+      --bg-surface: rgba(255, 255, 255, 0.04);
+      --border-color: rgba(52, 211, 153, 0.15);
+      --primary: #059669;
+      --accent: #34d399;
+      --text-main: #ffffff;
+      --text-muted: #a7f3d0;
+      --correct: #10b981;
+      --wrong: #ef4444;
+      
+      --ch1-blue: #1a56db;
+      --ch1-bg: #061022;
+
+      --ff-heading: 'Tajawal', sans-serif;
+      --ff-body: 'Cairo', sans-serif;
+      --ff-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--ff-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .branding-title {
+      font-family: var(--ff-heading);
+      font-weight: 900;
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--accent);
+    }
+
+    .branding-sub {
+      font-family: var(--ff-mono);
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      flex: 1;
+    }
+
+    .app-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px;
+      display: none;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .app-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .btn-nav {
+      background: var(--primary);
+      color: var(--text-main);
+      border: none;
+      font-family: var(--ff-heading);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--accent);
+      color: var(--bg-base);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .progress-bar-wrapper {
+      width: 100%;
+      max-width: 900px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 20%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .tech-token {
+      font-family: var(--ff-mono);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-block;
+      direction: ltr;
+    }
+
+    .byte-avatar-box {
+      border-left: 4px solid var(--accent);
+      padding-left: 15px;
+      margin: 20px 0;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 15px;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .byte-title {
+      font-family: var(--ff-heading);
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .brain-teaser-btn {
+      background: transparent;
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+      font-family: var(--ff-heading);
+      font-weight: 700;
+      margin-top: 15px;
+    }
+
+    .brain-teaser-content {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      background: rgba(52, 211, 153, 0.1);
+      border-radius: 8px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Media Elements */
+    .real-image-container {
+      width: 100%;
+      margin: 20px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .real-image-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .video-aspect-ratio {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      height: 0;
+      margin: 20px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .video-aspect-ratio iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Timeline & Graphic Styles */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    @media (max-width: 600px) {
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timeline-node {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .timeline-node h4 {
+      font-family: var(--ff-heading);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .svg-container {
+      width: 100%;
+      height: 100px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Simulator Styles */
+    .sim-box {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .switch-btn {
+      width: 70px;
+      height: 35px;
+      background: #374151;
+      border-radius: 20px;
+      position: relative;
+      cursor: pointer;
+      display: inline-block;
+      margin: 15px 0;
+      transition: background 0.3s;
+    }
+
+    .switch-handle {
+      width: 27px;
+      height: 27px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      transition: transform 0.3s;
+    }
+
+    .sim-box.active-switch .switch-btn {
+      background: var(--correct);
+    }
+
+    .sim-box.active-switch .switch-handle {
+      transform: translateX(-35px);
+    }
+
+    .signal-status {
+      font-family: var(--ff-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: #6b7280;
+    }
+
+    .sim-box.active-switch .signal-status {
+      color: var(--accent);
+      text-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Grid Toolkit */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .dict-item {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px;
+      border-radius: 8px;
+      border-right: 3px solid var(--primary);
+    }
+
+    /* Quiz Architecture */
+    .quiz-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 14px;
+      border-radius: 8px;
+      text-align: right;
+      font-family: var(--ff-body);
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .option-btn.correct-choice {
+      border-color: var(--correct);
+      background: rgba(16, 185, 129, 0.15);
+      animation: pulse 0.4s ease-out;
+    }
+
+    .option-btn.wrong-choice {
+      border-color: var(--wrong);
+      background: rgba(239, 68, 68, 0.15);
+      animation: shake 0.4s ease-in-out;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .explanation-card {
+      display: none;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid var(--correct);
+      border-radius: 12px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    /* Dashboard Layout */
+    .dashboard-view {
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 20px auto;
+    }
+
+    .score-num {
+      font-family: var(--ff-mono);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rank-box {
+      font-family: var(--ff-heading);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+      margin: 15px 0;
+      background: var(--bg-surface);
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="branding-title">LANGUAGE OF ELECTRICITY</div>
+    <div class="branding-sub">CH.02 // SYSTEM: ACTIVE</div>
+  </header>
+
+  <div class="progress-bar-wrapper">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+  <main>
+    <div class="app-card active" id="card-0">
+      <h2 style="font-family: var(--ff-heading); margin-bottom: 15px;">الجسد والروح: الانتقال لعالم الفيزيقا</h2>
+      
+      <div class="byte-avatar-box">
+        <div class="byte-title">بايت يرحب بكم من جديد</div>
+        <p>يا أهلاً بيكم يا أبطال في رحلتنا الجديدة! فاكرين في الفصل الأول لما عرفنا إزاي الكمبيوتر بيأخد الـ <span class="tech-token">Data</span> ويطبخها في الـ <span class="tech-token">CPU</span> عشان يطلعلنا <span class="tech-token">Information</span>؟ وعرفنا إن الـ <span class="tech-token">Software</span> هو الروح والـ <span class="tech-token">Hardware</span> هو الجسد?</p>
+        <p style="margin-top: 10px; color: var(--accent); font-weight: 700;">النهاردة بقى هنبدأ الـ CYBER GREEN Chapter.. وهنسافر جوة الجسد ده عشان نشوف السحر الحقيقي! الـ Hardware والـ CPU مش بيفهموا كلامنا، دول جواهم عالم كامل مبني على حاجة واحدة بس: الكهرباء!</p>
+      </div>
+
+      <button class="brain-teaser-btn" onclick="toggleTeaser()"> حيّر دماغك وفكّر الأول قبل ما تشوف الإجابة!</button>
+      <div class="brain-teaser-content" id="teaserContent">
+        تخيّل كده لو عندك جهاز كمبيوتر بحجم أوضة كاملة.. وزنه قد وزن 30 عربية نقل! وبيعمل عمليات بسيطة جداً مقارنة بموبايلك الصغير اللي في جيبك.. تفتكر إيه الاختراع السحري الصغير اللي غيّر الدنيا وصغّر حجم الكمبيوتر وخلّاه يبقى في إيدك النهاردة؟
+      </div>
+    </div>
+
+    <div class="app-card" id="card-1">
+      <h2 style="font-family: var(--ff-heading); margin-bottom: 10px;">جد الكمبيوتر الأكبر ENIAC (1945)</h2>
+      <p>زمان خالص، سنة 1945، العلماء عملوا أول كمبيوتر رقمي في العالم واسموه <span class="tech-token">ENIAC</span>. الكمبيوتر ده كان عملاق جداً لدرجة مرعبة! شوف صورته الحقيقية تحت دي:</p>
+      
+      <div class="real-image-container">
+        <img src="https://cdn.sanity.io/images/i2z87pbo/production/a9132a54f148d9eef366dbf5f7a8cb5c25603971-2500x1597.webp?auto=format&fit=max&w=1920&q=90" alt="صورة حقيقية لكمبيوتر إينياك الضخم عام 1945">
+      </div>
+
+      <p style="margin-top: 15px;">وده تدرج حجم الكمبيوتر عبر السنين ومقارنته بالأنظمة المعاصرة:</p>
+      
+      <div class="timeline">
+        <div class="timeline-node">
+          <h4>ENIAC (1945)</h4>
+          <div class="svg-container">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <rect x="5" y="5" width="50" height="50" fill="rgba(255,255,255,0.05)" stroke="var(--accent)" stroke-width="2"/>
+              <circle cx="15" cy="15" r="3" fill="var(--wrong)"/>
+              <circle cx="25" cy="15" r="3" fill="var(--accent)"/>
+              <circle cx="35" cy="15" r="3" fill="var(--wrong)"/>
+              <line x1="10" y1="30" x2="50" y2="30" stroke="var(--border-color)"/>
+              <line x1="10" y1="40" x2="40" y2="40" stroke="var(--border-color)"/>
+            </svg>
+          </div>
+          <p style="font-size: 13px; opacity: 0.8;">بحجم غرفة كاملة، بوزن 30 <span class="tech-token">Tons</span>، ومبني من لمبات الفراغ <span class="tech-token">Vacuum Tubes</span>.</p>
+        </div>
+
+        <div class="timeline-node">
+          <h4>Desktop (1980s)</h4>
+          <div class="svg-container">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <rect x="10" y="10" width="40" height="30" rx="4" stroke="var(--accent)" stroke-width="2"/>
+              <rect x="25" y="40" width="10" height="10" fill="var(--border-color)"/>
+              <line x1="15" y1="50" x2="45" y2="50" stroke="var(--accent)" stroke-width="2"/>
+            </svg>
+          </div>
+          <p style="font-size: 13px; opacity: 0.8;">بفضل الـ <span class="tech-token">Transistor</span> صغر الحجم جداً ليكون فوق المكتب في البيوت.</p>
+        </div>
+
+        <div class="timeline-node">
+          <h4>Smart Devices (Now)</h4>
+          <div class="svg-container">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+              <rect x="18" y="5" width="24" height="50" rx="6" stroke="var(--accent)" stroke-width="2"/>
+              <circle cx="30" cy="50" r="2" fill="var(--accent)"/>
+            </svg>
+          </div>
+          <p style="font-size: 13px; opacity: 0.8;">مليارات الترانزستورات مدمجة في رقاقة سيليكون <span class="tech-token">Silicon Chip</span> أصغر من حجم الضفر.</p>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--ff-heading); font-size: 16px; margin-top: 25px; color: var(--accent);">📽️ اتفرج على فيديو تاريخ ENIAC وهو شغال:</h3>
+      <div class="video-aspect-ratio">
+      <iframe src="https://www.youtube.com/embed/bGk9W65vXNA" title="ENIAC Computer History Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>      </div>
+
+      <p style="font-size: 14px; opacity: 0.9; margin-top: 10px;">الـ <span class="tech-token">Vacuum Tubes</span> القديمة اللي شفتوها في الفيديو كانت بتسخن بسرعة وبتحرق كهرباء كتير، وكان دورها بس تمرير أو منع إشارات الكهرباء.</p>
+    </div>
+
+    <div class="app-card" id="card-2">
+      <h2 style="font-family: var(--ff-heading); margin-bottom: 10px;">ثورة الـ Transistor والتحكم بالنبضات</h2>
+      <p>في سنة 1947، العلماء اخترعوا بطل القصة: الـ <span class="tech-token">Transistor</span>! وهو عبارة عن <span class="tech-token">Electronic Switch</span> (مفتاح كهربائي صغير جداً بيفتح ويقفل الإشارة اللاسلكية والكهربائية).</p>
+      
+      <div class="sim-box" id="transistorSim">
+        <h4 style="font-family: var(--ff-heading); color: var(--accent);">لوحة محاكاة الترانزستور التفاعلية</h4>
+        <p style="font-size: 13px; opacity: 0.8; margin-top: 5px;">اضغط على المفتاح لتغيير حالة الترانزستور وشوف إزاي بيمرر الإشارة</p>
+        
+        <div class="switch-btn" onclick="toggleTransistor()">
+          <div class="switch-handle" id="switchHandle"></div>
+        </div>
+        
+        <div class="signal-status" id="signalStatus">STATE: 0 (OFF)</div>
+        <p style="font-size: 13px; margin-top: 10px;" id="simDesc">الكهرباء مقطوعة تماماً، الكمبيوتر بيقرأ الحالة دي على إنها صفر منطقي.</p>
+      </div>
+
+      <p style="font-size: 14px;">الموبايل اللي في إيدك جواه معالج <span class="tech-token">CPU</span> بيحتوي على أكتر من <span class="tech-token">15,000,000,000 Transistors</span>، كلهم أصغر من ذرة واحدة وبيفتحوا ويقفلوا ملايين المرات في الثانية!</p>
+    </div>
+
+    <div class="app-card" id="card-3">
+      <h2 style="font-family: var(--ff-heading); margin-bottom: 15px;">قانون مور وقاموس بايت التقني</h2>
+      
+      <div style="background: rgba(52, 211, 153, 0.05); border: 1px solid var(--border-color); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+        <h4 style="font-family: var(--ff-heading); color: var(--accent); margin-bottom: 5px;">قانون مور (Moore's Law)</h4>
+        <p style="font-size: 14px;">العالم "جوردن مور" لاحظ إن كل سنتين <span class="tech-token">2 Years</span> عدد الـ <span class="tech-token">Transistors</span> جوة الـ <span class="tech-token">CPU</span> بيتضاعف، وحجمها بيصغر للنص! وده السبب اللي بيخلي الموبايلات والكمبيوترات تتطور بسرعة الصاروخ وتبقى أصغر وأقوى كل سنة.</p>
+      </div>
+
+      <h3 style="font-family: var(--ff-heading); font-size: 18px; margin-top: 20px;">قاموس المصطلحات الأساسية</h3>
+      <div class="tech-grid">
+        <div class="dict-item">
+          <strong style="color:var(--accent);">ENIAC</strong>
+          <p style="font-size: 13px; opacity: 0.8;">أول كمبيوتر رقمي عملاق في التاريخ 1945.</p>
+        </div>
+        <div class="dict-item">
+          <strong style="color:var(--accent);">Vacuum Tube</strong>
+          <p style="font-size: 13px; opacity: 0.8;">لمبة الفراغ الكبيرة والمستهلكة للطاقة قديماً.</p>
+        </div>
+        <div class="dict-item">
+          <strong style="color:var(--accent);">Transistor</strong>
+          <p style="font-size: 13px; opacity: 0.8;">المفتاح الإلكتروني الدقيق المسؤول عن معالجة البيانات حديثاً.</p>
+        </div>
+        <div class="dict-item">
+          <strong style="color:var(--accent);">Silicon Chip</strong>
+          <p style="font-size: 13px; opacity: 0.8;">الرقاقة المطبوع عليها مليارات الترانزستورات الدقيقة.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-card" id="card-4">
+      <div id="quizContainer" class="quiz-wrapper"></div>
+    </div>
+
+    <div class="app-card" id="card-5">
+      <div class="dashboard-view">
+        <h2 style="font-family: var(--ff-heading); color: var(--accent);">لوحة التقييم النهائي</h2>
+        <p style="font-size: 15px; margin-top: 5px;">شغل عالي جداً! خلصنا اختبار المفهوم للدرس الأول</p>
+        
+        <div class="score-circle">
+          <div class="score-num" id="scoreNum">0</div>
+          <div style="font-size: 14px; opacity: 0.7;">من أصل 4</div>
+        </div>
+
+        <div class="rank-box" id="rankBox">RANK: LOADING</div>
+        <p id="rankDesc" style="font-size: 14px; padding: 0 20px; opacity: 0.8;"></p>
+
+        <button class="btn-nav" style="margin-top: 25px;" onclick="resetApp()">ابدأ الرحلة من جديد</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="nav-container">
+    <button class="btn-nav" id="btnPrev" onclick="navigateCard(-1)" disabled>السابق</button>
+    <button class="btn-nav" id="btnNext" onclick="navigateCard(1)">التالي</button>
+  </div>
+
+  <script>
+    let currentCard = 0;
+    const totalCards = 6;
+    let quizScore = 0;
+
+    const quizData = [
+      {
+        q: "لو العلماء مخترعوش الـ Transistor وفضلنا شغالين بالـ Vacuum Tubes، تفتكر كمبيوتر البيت العادي كان هيبقى حجمه إيه؟",
+        options: [
+          "هيفضل زي ما هو عادي على المكتب",
+          "كان هياخد مساحة أوضة كاملة كبييييرة في بيتنا",
+          "هيبقى أصغر ونحطه في جيبنا"
+        ],
+        correct: 1,
+        explanation: "برافو عليك! الـ Vacuum Tubes كانت لمبات عملاقة جداً، فلو مكنش الـ Transistor اخترعوه، كان أقل جهاز كمبيوتر محتاج مساحة غرفة كاملة عشان يشتغل!"
+      },
+      {
+        q: "الـ Transistor بيشتغل جوة الـ CPU كـ Electronic Switch، تفتكر إيه الحالتين بس اللي ممكن المفتاح ده يعبر عنهم؟",
+        options: [
+          "يتحرك يمين وشمال",
+          "الحالة ON (مرور كهرباء) والحالة OFF (قطع كهرباء)",
+          "ألوان مختلفة زي الأحمر والأخضر"
+        ],
+        correct: 1,
+        explanation: "بالظبط كده! الكمبيوتر كله من جوة مبني على حالتين بس للكهرباء: يا إما في إشارة (ON) وبنقول عليها 1، يا إما مفيش إشارة (OFF) وبنقول عليها 0."
+      },
+      {
+        q: "العلماء بيقولوا إن الـ CPU الحديث جواه تريليونات الترانزستورز وحجم الواحد أصغر من الذرة، هما بيحطوا كل ده فين？",
+        options: [
+          "جوة لمبات إضاءة كبيرة فوق الكيسة",
+          "على شريحة صغيرة جداً مصنوعة من السيليكون Silicon Chip",
+          "بيوزعوها في أسلاك برة الكمبيوتر"
+        ],
+        correct: 1,
+        explanation: "تفكير سليم! الـ Silicon Chip أو رقاقة السيليكون هي المساحة السحرية الصغيرة اللي العلماء بيطبعوا عليها المليارات دي بدقة متناهية."
+      },
+      {
+        q: "بناءً على قانون مور (Moore's Law)، تفتكر موبايلات وتكنولوجيا المستقبل بعد 6 سنين من دلوقتي هتكون عاملة ازاي؟",
+        options: [
+          "هتكون أبطأ وحجمها أكبر بكتير",
+          "هتكون أسرع بمرتين بس وسعرها غالي جداً",
+          "عدد الترانزستورز هيتضاعف كذا مرة وهتبقى أصغر وأقوى بكتير وبنفس السعر"
+        ],
+        correct: 2,
+        explanation: "ممتاز! قانون مور بيقولنا إن التكنولوجيا كل سنتين بتتضاعف قوتها وبيصغر حجمها، يعني بعد 6 سنين هنشوف أجهزة خارقة السرعة ومبهرة جداً."
+      }
+    ];
+
+    function navigateCard(direction) {
+      document.getElementById(`card-${currentCard}`).classList.remove('active');
+      currentCard += direction;
+      document.getElementById(`card-${currentCard}`).classList.add('active');
+
+      document.getElementById('btnPrev').disabled = currentCard === 0;
+      if (currentCard === totalCards - 1) {
+        document.getElementById('btnNext').style.display = 'none';
+      } else {
+        document.getElementById('btnNext').style.display = 'block';
+        document.getElementById('btnNext').innerText = (currentCard === 3) ? "ابدأ الاختبار الشامل" : "التالي";
+      }
+
+      const fillPercentage = ((currentCard + 1) / totalCards) * 100;
+      document.getElementById('progressBar').style.width = `${fillPercentage}%`;
+
+      if (currentCard === 4) {
+        renderQuiz();
+      }
+      if (currentCard === 5) {
+        calculateRank();
+      }
+    }
+
+    function toggleTeaser() {
+      const content = document.getElementById('teaserContent');
+      content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function toggleTransistor() {
+      const simBox = document.getElementById('transistorSim');
+      const handle = document.getElementById('switchHandle');
+      const status = document.getElementById('signalStatus');
+      const desc = document.getElementById('simDesc');
+      
+      simBox.classList.toggle('active-switch');
+      
+      if(simBox.classList.contains('active-switch')) {
+        status.innerText = "STATE: 1 (ON)";
+        desc.innerText = "الكهرباء بتمر بحرية كاملة الآن! الكمبيوتر يفهم النبضة دي فوراً على إنها رقم واحد منطقي.";
+      } else {
+        status.innerText = "STATE: 0 (OFF)";
+        desc.innerText = "الكهرباء مقطوعة تماماً، الكمبيوتر بيقرأ الحالة دي على إنها صفر منطقي.";
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = `<h2 style="font-family: var(--ff-heading); margin-bottom: 10px;">اختبر تصورك المنطقي للمفهوم</h2>`;
+      
+      quizData.forEach((qItem, qIdx) => {
+        const qBlock = document.createElement('div');
+        qBlock.style.marginBottom = "25px";
+        
+        let optionsHTML = '';
+        qItem.options.forEach((opt, oIdx) => {
+          optionsHTML += `<button class="option-btn" data-q="${qIdx}" data-o="${oIdx}" onclick="checkQuizAnswer(this)">${opt}</button><div style="height:8px;"></div>`;
+        });
+
+        qBlock.innerHTML = `
+          <h4 style="font-family: var(--ff-heading); font-size:16px; margin-bottom:12px; color:var(--text-muted); line-height:1.5;">${qIdx + 1}. ${qItem.q}</h4>
+          <div id="options-block-${qIdx}" style="display:flex; flex-direction:column;">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-card" id="exp-${qIdx}">
+            <strong style="color:var(--accent); font-family:var(--ff-heading); display:block; margin-bottom:4px;">بايت بيفكرك:</strong>
+            <p style="font-size:13px; opacity:0.95; line-height:1.5;">${qItem.explanation}</p>
+          </div>
+        `;
+        container.appendChild(qBlock);
+      });
+    }
+
+    function checkQuizAnswer(btn) {
+      const qIdx = parseInt(btn.getAttribute('data-q'));
+      const oIdx = parseInt(btn.getAttribute('data-o'));
+      const parent = document.getElementById(`options-block-${qIdx}`);
+      
+      if (parent.classList.contains('locked')) return;
+      parent.classList.add('locked');
+
+      const isCorrect = (oIdx === quizData[qIdx].correct);
+      
+      if (isCorrect) {
+        btn.classList.add('correct-choice');
+        quizScore++;
+      } else {
+        btn.classList.add('wrong-choice');
+        const correctBtn = parent.querySelector(`[data-o="${quizData[qIdx].correct}"]`);
+        correctBtn.classList.add('correct-choice');
+      }
+
+      document.getElementById(`exp-${qIdx}`).style.display = 'block';
+    }
+
+    function calculateRank() {
+      document.getElementById('scoreNum').innerText = quizScore;
+      const rankBox = document.getElementById('rankBox');
+      const rankDesc = document.getElementById('rankDesc');
+
+      if (quizScore === 4) {
+        rankBox.innerText = "SUPER SILICON ARCHITECT";
+        rankDesc.innerText = "عبقري! إنت فهمت طفرة الإلكترونيات وقانون مور زي العلماء الكبار تماماً، وجاهز تهندس أي نظام ذكي وبجدارة!";
+      } else if (quizScore >= 2) {
+        rankBox.innerText = "HARDWARE HERO";
+        rankDesc.innerText = "ممتاز جداً! عندك أساس قوي جداً في فهم الفرق بين أنظمة زمان وأنظمة دلوقتي ودور المفاتيح الكهربائية الذكية.";
+      } else {
+        rankBox.innerText = "SYSTEM BOOTLOADER";
+        rankDesc.innerText = "بداية جيدة! تقدر تعيد تشغيل النبضات وتجرب المحاكاة تاني وتشوف كروت بايت عشان تثبت المعلومة بنسبة 100%.";
+      }
+    }
+
+    function resetApp() {
+      quizScore = 0;
+      document.getElementById(`card-${currentCard}`).classList.remove('active');
+      currentCard = 0;
+      document.getElementById(`card-${currentCard}`).classList.add('active');
+      document.getElementById('btnPrev').disabled = true;
+      document.getElementById('btnNext').style.display = 'block';
+      document.getElementById('btnNext').innerText = "التالي";
+      document.getElementById('progressBar').style.width = `20%`;
+    }
+  </script>
+</body>
+</html>
